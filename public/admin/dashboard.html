@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="dash-header">
+            <h1>👨‍💼 Admin Dashboard</h1>
+            <button onclick="logout()" class="btn-small btn-danger">Keluar</button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="statDevs">0</h3>
+                <p>Total Developers</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="statKeys">0</h3>
+                <p>Total API Keys</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="statActive">0</h3>
+                <p>Keys Aktif</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="statUsage">0</h3>
+                <p>Total Usage</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🔑 Management API Keys</h3>
+                <button onclick="loadData()" class="btn-small btn-primary">🔄 Refresh</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Developer</th>
+                            <th>Email</th>
+                            <th>API Key Name</th>
+                            <th>Status</th>
+                            <th>Usage</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="keysTable">
+                        <tr><td colspan="6" style="text-align: center; padding: 40px;">⏳ Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+async function loadStats() {
+    try {
+        const res = await fetch('/auth/admin/stats');
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById('statDevs').textContent = data.data.developers;
+            document.getElementById('statKeys').textContent = data.data.apiKeys;
+            document.getElementById('statActive').textContent = data.data.activeKeys;
+            document.getElementById('statUsage').textContent = data.data.totalUsage.toLocaleString();
+        }
+    } catch (e) {console.error(e);}
+}
+
+async function loadKeys() {
+    try {
+        const res = await fetch('/auth/admin/api-keys');
+        const data = await res.json();
+        
+        if (!data.success) { location.href = '/admin/login.html'; return; }
+        
+        const table = document.getElementById('keysTable');
+        if (data.data.length === 0) {
+            table.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;">Belum ada data</td></tr>';
+            return;
+        }
+        
+        table.innerHTML = data.data.map(key => `
+            <tr style="${key.status === 'inactive' ? 'opacity: 0.6;' : ''}">
+                <td><strong>${key.Developer.name}</strong></td>
+                <td>${key.Developer.email}</td>
+                <td>${key.name}</td>
+                <td>
+                    <span class="badge ${key.status === 'active' ? 'active' : 'inactive'}">
+                        ${key.status === 'active' ? '✅ AKTIF' : '❌ NONAKTIF'}
+                    </span>
+                </td>
+                <td><strong>${key.usage_count}</strong>x</td>
+                <td>
+                    <button onclick="toggleKey(${key.id}, '${key.status}')" 
+                            class="btn-small ${key.status === 'active' ? 'btn-danger' : 'btn-success'}">
+                        ${key.status === 'active' ? '🔒 Nonaktifkan' : '🔓 Aktifkan'}
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    } catch (e) {
+        console.error(e);
+        document.getElementById('keysTable').innerHTML = '<tr><td colspan="6" style="text-align: center;">❌ Error</td></tr>';
+    }
+}
+
+async function toggleKey(id, currentStatus) {
+    const action = currentStatus === 'active' ? 'nonaktifkan' : 'aktifkan';
+    if (!confirm('Yakin ' + action + '?')) return;
+    
+    try {
+        const res = await fetch('/auth/admin/toggle-key/' + id, {method: 'POST'});
+        const data = await res.json();
+        if (data.success) loadData();
+    } catch (e) {alert('Error');}
+}
+
+function loadData() {
+    loadStats();
+    loadKeys();
+}
+
+function logout() {
+    fetch('/auth/admin/logout', {method: 'POST'}).then(() => location.href = '/admin/login.html');
+}
+
+loadData();
+setInterval(loadData, 30000);
+    </script>
+</body>
+</html>

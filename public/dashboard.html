@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Developer Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="dash-header">
+            <h1>👤 Dashboard Developer</h1>
+            <button onclick="logout()" class="btn-small btn-danger">Keluar</button>
+        </header>
+
+        <div id="msg"></div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🔑 API Keys</h3>
+                <button onclick="showForm()" class="btn btn-primary">+ Buat</button>
+            </div>
+
+            <div id="genForm" style="display:none; background: var(--light); padding: 25px; border-radius: 16px; margin-bottom: 25px;">
+                <form onsubmit="genKey(event)">
+                    <input type="text" id="keyName" placeholder="Nama API Key" required 
+                           style="width: 100%; padding: 12px; border: 2px solid var(--primary-light); border-radius: 10px; margin-bottom: 15px;">
+                    <button type="submit" class="btn btn-primary">Buat</button>
+                    <button type="button" onclick="hideForm()" class="btn btn-outline">Batal</button>
+                </form>
+            </div>
+
+            <div id="keysList"></div>
+        </div>
+
+        <div class="card info-card">
+            <h3>📖 Cara Pakai</h3>
+            <div class="code-block">
+<pre>fetch('http://localhost:3000/api/foods', {
+  headers: {'X-Api-Key': 'your_key'}
+})
+.then(r => r.json())
+.then(d => console.log(d));</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <button onclick="testAPI()" class="btn btn-primary">🧪 Test API</button>
+            <div id="testResult"></div>
+        </div>
+    </div>
+
+    <script>
+async function loadKeys() {
+    try {
+        const res = await fetch('/auth/api-keys');
+        const data = await res.json();
+        if (!data.success) { location.href = '/login.html'; return; }
+        
+        const list = document.getElementById('keysList');
+        if (data.data.length === 0) {
+            list.innerHTML = '<p style="text-align: center; padding: 40px;">Belum ada API Key</p>';
+            return;
+        }
+        
+        list.innerHTML = data.data.map(k => `
+            <div class="key-item">
+                <div class="key-info">
+                    <div>
+                        <h4>${k.name}</h4>
+                        <span class="badge ${k.status === 'active' ? 'active' : 'inactive'}">
+                            ${k.status === 'active' ? '✅ AKTIF' : '❌ NONAKTIF'}
+                        </span>
+                    </div>
+                    <button onclick="del(${k.id})" class="btn-small btn-danger">🗑️</button>
+                </div>
+                <div class="key-value">
+                    <input type="text" value="${k.api_key}" readonly>
+                    <button onclick="copy('${k.api_key}')" class="btn-small btn-primary">📋</button>
+                </div>
+                <p class="usage">📊 Digunakan: ${k.usage_count} kali</p>
+            </div>
+        `).join('');
+    } catch(e) {console.error(e);}
+}
+
+function showForm() { document.getElementById('genForm').style.display = 'block'; }
+function hideForm() { document.getElementById('genForm').style.display = 'none'; }
+
+async function genKey(e) {
+    e.preventDefault();
+    try {
+        const res = await fetch('/auth/generate-key', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({name: document.getElementById('keyName').value})
+        });
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById('msg').innerHTML = '<div class="success">✅ Berhasil!</div>';
+            document.getElementById('keyName').value = '';
+            hideForm();
+            loadKeys();
+            setTimeout(() => document.getElementById('msg').innerHTML = '', 3000);
+        }
+    } catch(e) {alert('Error');}
+}
+
+async function del(id) {
+    if (!confirm('Hapus?')) return;
+    await fetch('/auth/api-key/' + id, {method: 'DELETE'});
+    loadKeys();
+}
+
+function copy(key) {
+    navigator.clipboard.writeText(key);
+    document.getElementById('msg').innerHTML = '<div class="success">✅ Tersalin!</div>';
+    setTimeout(() => document.getElementById('msg').innerHTML = '', 3000);
+}
+
+async function testAPI() {
+    const keys = await fetch('/auth/api-keys').then(r => r.json());
+    if (!keys.data || keys.data.length === 0) { alert('Buat API Key dulu!'); return; }
+    
+    const result = document.getElementById('testResult');
+    result.innerHTML = '<p>⏳ Testing...</p>';
+    
+    try {
+        const res = await fetch('/api/foods', {
+            headers: {'X-Api-Key': keys.data[0].api_key}
+        });
+        const data = await res.json();
+        if (data.success) {
+            result.innerHTML = '<div class="success"><h4>✅ SUKSES!</h4><p>Data: ' + data.count + '</p></div>';
+        } else {
+            result.innerHTML = '<div class="error">❌ ' + data.error + '</div>';
+        }
+    } catch(e) {
+        result.innerHTML = '<div class="error">❌ Error</div>';
+    }
+}
+
+function logout() {
+    fetch('/auth/logout', {method: 'POST'}).then(() => location.href = '/login.html');
+}
+
+loadKeys();
+    </script>
+</body>
+</html>
