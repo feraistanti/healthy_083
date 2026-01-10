@@ -2,135 +2,229 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👨‍💼 Admin Dashboard - API Makanan Sehat</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💼</text></svg>">
 </head>
 <body>
     <div class="container">
+        <!-- Dashboard Header -->
         <header class="dash-header">
             <h1>👨‍💼 Admin Dashboard</h1>
-            <button onclick="logout()" class="btn-small btn-danger">Keluar</button>
+            <button onclick="logout()" class="btn-small btn-danger">🚪 Keluar</button>
         </header>
 
+        <!-- Statistics Cards -->
         <div class="stats-grid">
             <div class="stat-card">
                 <h3 id="statDevs">0</h3>
-                <p>Total Developers</p>
+                <p>👥 Total Developers</p>
             </div>
             <div class="stat-card">
                 <h3 id="statKeys">0</h3>
-                <p>Total API Keys</p>
+                <p>🔑 Total API Keys</p>
             </div>
             <div class="stat-card">
                 <h3 id="statActive">0</h3>
-                <p>Keys Aktif</p>
+                <p>✅ Keys Aktif</p>
             </div>
             <div class="stat-card">
                 <h3 id="statUsage">0</h3>
-                <p>Total Usage</p>
+                <p>📊 Total Usage</p>
             </div>
         </div>
 
+        <!-- API Keys Management Card -->
         <div class="card">
             <div class="card-header">
                 <h3>🔑 Management API Keys</h3>
-                <button onclick="loadData()" class="btn-small btn-primary">🔄 Refresh</button>
+                <button onclick="loadData()" class="btn-small btn-primary">🔄 Refresh Data</button>
             </div>
 
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>Developer</th>
-                            <th>Email</th>
-                            <th>API Key Name</th>
-                            <th>Status</th>
-                            <th>Usage</th>
-                            <th>Aksi</th>
+                            <th>👤 Developer</th>
+                            <th>📧 Email</th>
+                            <th>🏷️ API Key Name</th>
+                            <th>🔐 Status</th>
+                            <th>📈 Usage</th>
+                            <th>⚙️ Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="keysTable">
-                        <tr><td colspan="6" style="text-align: center; padding: 40px;">⏳ Loading...</td></tr>
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 50px;">
+                                <p style="font-size: 1.1rem; font-weight: 600; color: var(--gray);">⏳ Memuat data...</p>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
         </div>
+
+        <!-- Info Card -->
+        <div class="card info-card">
+            <h3 style="margin-bottom: 20px;">ℹ️ Informasi Dashboard</h3>
+            <ul style="margin-left: 25px; line-height: 2; color: #64748b; font-weight: 600;">
+                <li><strong style="color: var(--primary);">Auto Refresh:</strong> Data akan refresh otomatis setiap 30 detik</li>
+                <li><strong style="color: var(--primary);">Toggle Status:</strong> Klik tombol untuk aktifkan/nonaktifkan API Key</li>
+                <li><strong style="color: var(--primary);">Usage Monitor:</strong> Lihat berapa kali setiap API Key digunakan</li>
+                <li><strong style="color: var(--primary);">Developer Info:</strong> Informasi lengkap tentang pemilik API Key</li>
+            </ul>
+        </div>
     </div>
 
     <script>
-async function loadStats() {
-    try {
-        const res = await fetch('/auth/admin/stats');
-        const data = await res.json();
-        if (data.success) {
-            document.getElementById('statDevs').textContent = data.data.developers;
-            document.getElementById('statKeys').textContent = data.data.apiKeys;
-            document.getElementById('statActive').textContent = data.data.activeKeys;
-            document.getElementById('statUsage').textContent = data.data.totalUsage.toLocaleString();
+        // Load Statistics
+        async function loadStats() {
+            try {
+                const res = await fetch('/auth/admin/stats');
+                const data = await res.json();
+                
+                if (data.success) {
+                    // Animate number changes
+                    animateNumber('statDevs', data.data.developers);
+                    animateNumber('statKeys', data.data.apiKeys);
+                    animateNumber('statActive', data.data.activeKeys);
+                    animateNumber('statUsage', data.data.totalUsage);
+                }
+            } catch (e) {
+                console.error(e);
+            }
         }
-    } catch (e) {console.error(e);}
-}
 
-async function loadKeys() {
-    try {
-        const res = await fetch('/auth/admin/api-keys');
-        const data = await res.json();
-        
-        if (!data.success) { location.href = '/admin/login.html'; return; }
-        
-        const table = document.getElementById('keysTable');
-        if (data.data.length === 0) {
-            table.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;">Belum ada data</td></tr>';
-            return;
+        // Animate number counting
+        function animateNumber(id, target) {
+            const element = document.getElementById(id);
+            const current = parseInt(element.textContent) || 0;
+            const increment = Math.ceil((target - current) / 20);
+            
+            let count = current;
+            const timer = setInterval(() => {
+                count += increment;
+                if ((increment > 0 && count >= target) || (increment < 0 && count <= target)) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = count.toLocaleString();
+                }
+            }, 30);
         }
-        
-        table.innerHTML = data.data.map(key => `
-            <tr style="${key.status === 'inactive' ? 'opacity: 0.6;' : ''}">
-                <td><strong>${key.Developer.name}</strong></td>
-                <td>${key.Developer.email}</td>
-                <td>${key.name}</td>
-                <td>
-                    <span class="badge ${key.status === 'active' ? 'active' : 'inactive'}">
-                        ${key.status === 'active' ? '✅ AKTIF' : '❌ NONAKTIF'}
-                    </span>
-                </td>
-                <td><strong>${key.usage_count}</strong>x</td>
-                <td>
-                    <button onclick="toggleKey(${key.id}, '${key.status}')" 
-                            class="btn-small ${key.status === 'active' ? 'btn-danger' : 'btn-success'}">
-                        ${key.status === 'active' ? '🔒 Nonaktifkan' : '🔓 Aktifkan'}
-                    </button>
-                </td>
-            </tr>
-        `).join('');
-    } catch (e) {
-        console.error(e);
-        document.getElementById('keysTable').innerHTML = '<tr><td colspan="6" style="text-align: center;">❌ Error</td></tr>';
-    }
-}
 
-async function toggleKey(id, currentStatus) {
-    const action = currentStatus === 'active' ? 'nonaktifkan' : 'aktifkan';
-    if (!confirm('Yakin ' + action + '?')) return;
-    
-    try {
-        const res = await fetch('/auth/admin/toggle-key/' + id, {method: 'POST'});
-        const data = await res.json();
-        if (data.success) loadData();
-    } catch (e) {alert('Error');}
-}
+        // Load API Keys Table
+        async function loadKeys() {
+            try {
+                const res = await fetch('/auth/admin/api-keys');
+                const data = await res.json();
+                
+                if (!data.success) {
+                    location.href = '/admin/login.html';
+                    return;
+                }
+                
+                const table = document.getElementById('keysTable');
+                
+                if (data.data.length === 0) {
+                    table.innerHTML = `
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 60px;">
+                                <p style="font-size: 3rem; margin-bottom: 15px;">🔑</p>
+                                <p style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">Belum Ada API Key</p>
+                                <p style="color: var(--gray); margin-top: 10px;">Data akan muncul ketika developer membuat API Key</p>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                table.innerHTML = data.data.map(key => `
+                    <tr style="${key.status === 'inactive' ? 'opacity: 0.6;' : ''}">
+                        <td><strong style="color: var(--primary);">${key.Developer.name}</strong></td>
+                        <td>${key.Developer.email}</td>
+                        <td>${key.name}</td>
+                        <td>
+                            <span class="badge ${key.status === 'active' ? 'active' : 'inactive'}">
+                                ${key.status === 'active' ? '✅ AKTIF' : '❌ NONAKTIF'}
+                            </span>
+                        </td>
+                        <td><strong style="color: var(--primary); font-size: 1.1rem;">${key.usage_count}</strong>x</td>
+                        <td>
+                            <button onclick="toggleKey(${key.id}, '${key.status}')" 
+                                    class="btn-small ${key.status === 'active' ? 'btn-danger' : 'btn-success'}">
+                                ${key.status === 'active' ? '🔒 Nonaktifkan' : '🔓 Aktifkan'}
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                console.error(e);
+                document.getElementById('keysTable').innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <p style="color: var(--danger); font-weight: 700;">❌ Error memuat data</p>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
 
-function loadData() {
-    loadStats();
-    loadKeys();
-}
+        // Toggle API Key Status
+        async function toggleKey(id, currentStatus) {
+            const action = currentStatus === 'active' ? 'nonaktifkan' : 'aktifkan';
+            const emoji = currentStatus === 'active' ? '🔒' : '🔓';
+            
+            if (!confirm(`${emoji} Yakin ingin ${action} API Key ini?\n\nDeveloper ${currentStatus === 'active' ? 'tidak akan bisa' : 'akan bisa'} menggunakan key ini untuk mengakses API.`)) {
+                return;
+            }
+            
+            try {
+                const res = await fetch('/auth/admin/toggle-key/' + id, {
+                    method: 'POST'
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    // Show success animation
+                    const btn = event.target;
+                    btn.textContent = '✅ Berhasil!';
+                    btn.disabled = true;
+                    
+                    setTimeout(() => {
+                        loadData();
+                    }, 1000);
+                } else {
+                    alert('❌ Gagal mengubah status');
+                }
+            } catch (e) {
+                alert('❌ Error: ' + e.message);
+            }
+        }
 
-function logout() {
-    fetch('/auth/admin/logout', {method: 'POST'}).then(() => location.href = '/admin/login.html');
-}
+        // Load all data
+        function loadData() {
+            loadStats();
+            loadKeys();
+        }
 
-loadData();
-setInterval(loadData, 30000);
+        // Logout function
+        function logout() {
+            if (confirm('🚪 Yakin ingin keluar dari dashboard admin?')) {
+                fetch('/auth/admin/logout', {method: 'POST'})
+                    .then(() => {
+                        location.href = '/admin/login.html';
+                    });
+            }
+        }
+
+        // Initial load
+        loadData();
+
+        // Auto refresh every 30 seconds
+        setInterval(loadData, 30000);
     </script>
 </body>
 </html>
