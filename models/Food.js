@@ -23,6 +23,12 @@ const Food = sequelize.define('Food', {
         type: DataTypes.TEXT,
         allowNull: true
     },
+
+    image: {
+        type: DataTypes.STRING,
+        allowNull: true
+    },
+
     calories: {
         type: DataTypes.DECIMAL(8, 2),
         defaultValue: 0
