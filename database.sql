@@ -8,6 +8,7 @@ CREATE TABLE developers (
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
+    organization VARCHAR(255) DEFAULT NULL,
     status ENUM('active', 'inactive') DEFAULT 'active',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -38,6 +39,7 @@ CREATE TABLE foods (
     category_id INT NOT NULL,
     name VARCHAR(100) NOT NULL,
     description TEXT,
+    image VARCHAR(255) NULL,  
     calories DECIMAL(8,2) DEFAULT 0,
     protein DECIMAL(8,2) DEFAULT 0,
     carbohydrates DECIMAL(8,2) DEFAULT 0,
