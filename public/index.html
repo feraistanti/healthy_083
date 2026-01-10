@@ -3,93 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API Makanan Sehat</title>
+    <title>🥗 API Makanan Sehat - Generate API Key Gratis</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
 </head>
 <body>
     <div class="container">
+        <!-- HERO SECTION -->
         <header class="hero">
             <h1>🥗 API Makanan Sehat</h1>
-            <p>Platform API Gratis untuk Data Makanan & Nutrisi</p>
-            <p style="font-size: 1rem; opacity: 0.9;">Dapatkan API Key Anda dalam 1 menit!</p>
+            <p>Platform API Premium untuk Data Makanan & Nutrisi Lengkap</p>
+            <p style="font-size: 1.2rem; opacity: 0.95; margin-top: -15px; font-weight: 700;">✨ Dapatkan API Key Premium dalam 60 Detik!</p>
         </header>
 
-        <section class="form-section">
-            <h2>📝 Generate API Key Gratis</h2>
-            <p style="color: #6b7280; margin-bottom: 30px;">Isi form di bawah untuk mendapatkan API Key secara instan</p>
+        <!-- QUICK ACCESS BUTTONS -->
+        <div style="display: flex; gap: 25px; justify-content: center; margin-bottom: 70px; flex-wrap: wrap;">
+            <a href="/foods.html" class="btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                🍎 LIHAT DAFTAR MAKANAN
+            </a>
+            <a href="#generate" onclick="document.getElementById('name').focus(); return false;" class="btn btn-primary" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                🔑 GENERATE API KEY
+            </a>
+        </div>
+
+        <!-- FORM GENERATE API KEY -->
+        <section class="form-section" id="generate">
+            <h2>🎯 Generate API Key Gratis</h2>
+            <p style="color: #64748b; margin-bottom: 45px; font-size: 1.15rem; font-weight: 600;">Isi form di bawah untuk mendapatkan API Key premium secara instan - tanpa verifikasi email!</p>
             
             <form id="registerForm">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Nama Lengkap *</label>
-                        <input type="text" id="name" required placeholder="Masukkan nama lengkap">
+                        <label>👤 Nama Lengkap *</label>
+                        <input type="text" id="name" required placeholder="Masukkan nama lengkap Anda" autocomplete="name">
                     </div>
                     <div class="form-group">
-                        <label>Email *</label>
-                        <input type="email" id="email" required placeholder="email@example.com">
+                        <label>📧 Email Address *</label>
+                        <input type="email" id="email" required placeholder="email@example.com" autocomplete="email">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Organisasi / Perusahaan (Opsional)</label>
-                    <input type="text" id="organization" placeholder="Nama organisasi atau perusahaan">
+                    <label>🏢 Organisasi / Perusahaan (Opsional)</label>
+                    <input type="text" id="organization" placeholder="Nama organisasi, perusahaan, atau project Anda" autocomplete="organization">
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    🚀 Generate API Key Sekarang
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.2rem; padding: 24px; margin-top: 15px;">
+                    🚀 GENERATE API KEY SEKARANG
                 </button>
             </form>
 
+            <!-- RESULT BOX -->
             <div class="result-box" id="resultBox">
-                <h3>✅ API Key Berhasil Dibuat!</h3>
-                <p><strong>Nama:</strong> <span id="resultName"></span></p>
-                <p><strong>Email:</strong> <span id="resultEmail"></span></p>
+                <h3>🎉 API Key Berhasil Dibuat!</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Nama:</strong> <span id="resultName"></span></p>
+                <p style="font-size: 1.2rem;"><strong>Email:</strong> <span id="resultEmail"></span></p>
                 
-                <div style="margin-top: 20px;">
-                    <p style="font-weight: 700;">🔑 API Key Anda:</p>
+                <div style="margin-top: 40px;">
+                    <p style="font-weight: 900; font-size: 1.4rem; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">🔑 API Key Premium Anda:</p>
                     <div class="api-key-display" id="apiKeyDisplay"></div>
-                    <button onclick="copyApiKey()" class="btn" style="background: white; color: var(--primary); margin-top: 15px;">
-                        📋 Salin API Key
+                    <button onclick="copyApiKey(this)" class="btn" style="background: white; color: var(--primary); margin-top: 25px; font-weight: 900; font-size: 1.1rem;">
+                        📋 SALIN API KEY
                     </button>
+                </div>
+
+                <div style="margin-top: 40px; padding: 25px; background: rgba(255, 255, 255, 0.3); border-radius: 22px; border: 3px solid rgba(255, 255, 255, 0.5);">
+                    <p style="font-size: 1.1rem; font-weight: 900; margin-bottom: 8px;">💡 PENTING!</p>
+                    <p style="font-size: 1.05rem; font-weight: 600;">⚠️ Simpan API Key Anda dengan aman! Key ini tidak akan ditampilkan lagi setelah Anda meninggalkan halaman ini.</p>
                 </div>
             </div>
         </section>
 
+        <!-- DOCUMENTATION SECTION -->
         <section class="docs-section">
             <h2>📚 Dokumentasi API</h2>
-            
-            <h3>🔐 Authentication</h3>
-            <p>Gunakan header: <code>X-Api-Key: your_api_key_here</code></p>
+            <p style="color: #64748b; margin-bottom: 50px; font-size: 1.15rem; font-weight: 600;">Panduan lengkap cara menggunakan API Makanan Sehat dengan mudah</p>
 
-            <h3>📡 Endpoints</h3>
-            <div class="endpoint">
-                <h4><span class="method get">GET</span> /api/foods</h4>
-                <p>Semua makanan sehat</p>
-            </div>
-
-            <div class="endpoint">
-                <h4><span class="method get">GET</span> /api/foods/:id</h4>
-                <p>Detail makanan by ID</p>
-            </div>
-
-            <div class="endpoint">
-                <h4><span class="method get">GET</span> /api/categories</h4>
-                <p>Semua kategori</p>
-            </div>
-
-            <h3>💻 Contoh JavaScript</h3>
+            <h3 style="margin-top: 0; font-size: 2.2rem;">🔐 Authentication</h3>
+            <p style="margin-bottom: 25px; font-size: 1.05rem; font-weight: 600;">Semua request API <strong style="color: var(--primary); font-size: 1.15rem;">WAJIB</strong> menyertakan API Key di header HTTP:</p>
             <div class="code-block">
-<pre>fetch('http://localhost:3000/api/foods', {
-    headers: {'X-Api-Key': 'your_key'}
+<pre style="margin: 0; font-size: 1.1rem;">X-Api-Key: your_api_key_here</pre>
+            </div>
+
+            <h3 style="font-size: 2.2rem;">🌐 Base URL</h3>
+            <div class="code-block">
+<pre style="margin: 0; font-size: 1.1rem;">http://localhost:3000/api</pre>
+            </div>
+
+            <h3 style="font-size: 2.2rem;">📡 Endpoints Tersedia</h3>
+
+            <div class="endpoint">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px;"><span class="method get">GET</span> /api/foods</h4>
+                <p style="margin-top: 15px; color: #64748b; font-size: 1.05rem; font-weight: 600;">Mendapatkan daftar lengkap semua makanan sehat dengan informasi nutrisi detail</p>
+            </div>
+
+            <div class="endpoint">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px;"><span class="method get">GET</span> /api/foods/:id</h4>
+                <p style="margin-top: 15px; color: #64748b; font-size: 1.05rem; font-weight: 600;">Mendapatkan detail lengkap makanan berdasarkan ID tertentu</p>
+            </div>
+
+            <div class="endpoint">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px;"><span class="method get">GET</span> /api/categories</h4>
+                <p style="margin-top: 15px; color: #64748b; font-size: 1.05rem; font-weight: 600;">Mendapatkan daftar semua kategori makanan yang tersedia</p>
+            </div>
+
+            <h3 style="font-size: 2.2rem;">💻 Contoh Penggunaan</h3>
+
+            <h4 style="margin-top: 35px; margin-bottom: 20px; font-size: 1.3rem; color: var(--purple);">JavaScript (Fetch API)</h4>
+            <div class="code-block">
+<pre style="margin: 0; font-size: 1rem; line-height: 1.8;">fetch('http://localhost:3000/api/foods', {
+    headers: {
+        'X-Api-Key': 'your_api_key_here'
+    }
 })
-.then(r => r.json())
-.then(d => console.log(d));</pre>
+.then(response => response.json())
+.then(data => {
+    console.log('✅ Data berhasil:', data);
+    console.log('📊 Total makanan:', data.count);
+    console.log('🍎 Data makanan:', data.data);
+})
+.catch(error => {
+    console.error('❌ Error:', error);
+});</pre>
+            </div>
+
+            <h4 style="margin-top: 35px; margin-bottom: 20px; font-size: 1.3rem; color: var(--blue);">Python (Requests)</h4>
+            <div class="code-block">
+<pre style="margin: 0; font-size: 1rem; line-height: 1.8;">import requests
+
+headers = {
+    'X-Api-Key': 'your_api_key_here'
+}
+
+response = requests.get(
+    'http://localhost:3000/api/foods',
+    headers=headers
+)
+
+data = response.json()
+print(f"✅ Status: {data['success']}")
+print(f"📊 Total: {data['count']} makanan")
+print(f"🍎 Data: {data['data']}")</pre>
+            </div>
+
+            <h4 style="margin-top: 35px; margin-bottom: 20px; font-size: 1.3rem; color: var(--success);">PHP (cURL)</h4>
+            <div class="code-block">
+<pre style="margin: 0; font-size: 1rem; line-height: 1.8;">$ch = curl_init();
+
+curl_setopt($ch, CURLOPT_URL, 
+    'http://localhost:3000/api/foods');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'X-Api-Key: your_api_key_here'
+]);
+
+$response = curl_exec($ch);
+curl_close($ch);
+
+$data = json_decode($response, true);
+echo "✅ Total: " . $data['count'] . " makanan\n";
+print_r($data['data']);</pre>
+            </div>
+
+            <h3 style="font-size: 2.2rem;">⚠️ Error Responses</h3>
+            
+            <div class="endpoint">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px;">🚫 401 Unauthorized</h4>
+                <p style="margin-top: 15px; font-weight: 600; font-size: 1.05rem;">API Key tidak ditemukan atau tidak valid</p>
+                <div class="code-block" style="margin-top: 20px;">
+<pre style="margin: 0; font-size: 1rem;">{
+  "success": false,
+  "error": "❌ API Key tidak ditemukan!"
+}</pre>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px;">🔒 403 Forbidden</h4>
+                <p style="margin-top: 15px; font-weight: 600; font-size: 1.05rem;">API Key tidak aktif atau telah dinonaktifkan oleh admin</p>
+                <div class="code-block" style="margin-top: 20px;">
+<pre style="margin: 0; font-size: 1rem;">{
+  "success": false,
+  "error": "❌ API Key tidak aktif!"
+}</pre>
+                </div>
+            </div>
+
+            <h3 style="font-size: 2.2rem;">🎯 Tips & Best Practices</h3>
+            <ul style="margin-left: 35px; line-height: 2.5; color: #64748b; font-weight: 700; font-size: 1.05rem;">
+                <li><strong style="color: var(--primary); font-size: 1.1rem;">Keamanan:</strong> Jangan pernah share API Key di public repository (GitHub, GitLab, dll)</li>
+                <li><strong style="color: var(--purple); font-size: 1.1rem;">Environment Variables:</strong> Gunakan .env file untuk menyimpan API Key dengan aman</li>
+                <li><strong style="color: var(--blue); font-size: 1.1rem;">Error Handling:</strong> Selalu handle error dengan baik di aplikasi Anda</li>
+                <li><strong style="color: var(--success); font-size: 1.1rem;">Monitoring:</strong> Monitor usage API Key di dashboard developer secara berkala</li>
+            </ul>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="card" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border: 4px solid rgba(255, 0, 110, 0.3);">
+            <h2 style="text-align: center; margin-bottom: 20px;">✨ Keunggulan API Kami</h2>
+            <p style="text-align: center; color: #64748b; font-weight: 600; font-size: 1.1rem; margin-bottom: 50px;">Mengapa harus menggunakan API Makanan Sehat?</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+                <div style="background: white; padding: 35px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(255, 0, 110, 0.15);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">⚡</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">Super Cepat</h4>
+                    <p style="color: #64748b; font-weight: 600;">Response time < 100ms dengan server yang optimal</p>
+                </div>
+                
+                <div style="background: white; padding: 35px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(255, 0, 110, 0.15);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🔒</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">Aman & Reliable</h4>
+                    <p style="color: #64748b; font-weight: 600;">API Key authentication dengan sistem keamanan terbaik</p>
+                </div>
+                
+                <div style="background: white; padding: 35px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(255, 0, 110, 0.15);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">📊</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">Data Lengkap</h4>
+                    <p style="color: #64748b; font-weight: 600;">Informasi nutrisi detail untuk setiap makanan</p>
+                </div>
+                
+                <div style="background: white; padding: 35px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(255, 0, 110, 0.15);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🆓</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">100% Gratis</h4>
+                    <p style="color: #64748b; font-weight: 600;">Tidak ada biaya tersembunyi, gratis selamanya!</p>
+                </div>
+                
+                <div style="background: white; padding: 35px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(255, 0, 110, 0.15);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">📖</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">Dokumentasi Jelas</h4>
+                    <p style="color: #64748b; font-weight: 600;">Panduan lengkap dengan contoh code</p>
+                </div>
+                
+                <div style="background: white; padding: 35px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(255, 0, 110, 0.15);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🔄</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">Selalu Update</h4>
+                    <p style="color: #64748b; font-weight: 600;">Database makanan terus diperbarui</p>
+                </div>
             </div>
         </section>
 
-        <div style="text-align: center; margin: 50px 0; color: #6b7280;">
-            <p>Admin? <a href="/admin/login.html" style="color: var(--primary); font-weight: 700;">Login Admin</a></p>
-            <p style="margin-top: 10px;">Developer? <a href="/login.html" style="color: var(--primary); font-weight: 700;">Login Developer</a></p>
+        <!-- FOOTER LINKS -->
+        <div style="text-align: center; margin: 80px 0 50px; padding: 50px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(30px); border-radius: 40px; box-shadow: 0 20px 70px rgba(255, 0, 110, 0.2); border: 2px solid rgba(255, 255, 255, 0.9);">
+            <p style="font-size: 1.3rem; font-weight: 900; color: var(--dark); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px;">🔗 Quick Access</p>
+            <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
+                <a href="/foods.html" style="color: var(--success); font-weight: 800; text-decoration: none; font-size: 1.15rem; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.5px;">
+                    🍎 Lihat Daftar Makanan
+                </a>
+                <span style="color: var(--gray); font-weight: 900; font-size: 1.3rem;">•</span>
+                <a href="/admin/login.html" style="color: var(--primary); font-weight: 800; text-decoration: none; font-size: 1.15rem; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.5px;">
+                    👨‍💼 Login Admin
+                </a>
+                <span style="color: var(--gray); font-weight: 900; font-size: 1.3rem;">•</span>
+                <a href="/login.html" style="color: var(--purple); font-weight: 800; text-decoration: none; font-size: 1.15rem; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.5px;">
+                    👨‍💻 Login Developer
+                </a>
+            </div>
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div style="text-align: center; padding: 30px; color: var(--gray); font-weight: 600; font-size: 0.95rem;">
+            <p>© 2025 API Makanan Sehat. Made with 💖 by feraa</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">All Rights Reserved</p>
         </div>
     </div>
 
@@ -98,9 +272,12 @@
 
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const btn = e.target.querySelector('button');
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
             btn.disabled = true;
-            btn.textContent = '⏳ Generating...';
+            btn.textContent = '⏳ GENERATING...';
+            btn.style.opacity = '0.6';
+            btn.style.transform = 'scale(0.95)';
 
             try {
                 const res = await fetch('/auth/register', {
@@ -114,30 +291,56 @@
                 });
 
                 const result = await res.json();
+                
                 if (result.success) {
                     document.getElementById('resultName').textContent = result.data.name;
                     document.getElementById('resultEmail').textContent = result.data.email;
                     document.getElementById('apiKeyDisplay').textContent = result.data.api_key;
                     generatedApiKey = result.data.api_key;
+                    
                     document.getElementById('resultBox').classList.add('show');
                     document.getElementById('registerForm').reset();
-                    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Smooth scroll dengan delay
+                    setTimeout(() => {
+                        document.getElementById('resultBox').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }, 200);
                 } else {
-                    alert('❌ ' + result.error);
+                    alert('❌ ERROR: ' + result.error);
                 }
             } catch (error) {
-                alert('❌ Error: ' + error.message);
+                alert('❌ Terjadi kesalahan: ' + error.message);
             } finally {
                 btn.disabled = false;
-                btn.textContent = '🚀 Generate API Key Sekarang';
+                btn.textContent = originalText;
+                btn.style.opacity = '1';
+                btn.style.transform = 'scale(1)';
             }
         });
 
-        function copyApiKey() {
-            navigator.clipboard.writeText(generatedApiKey);
-            event.target.textContent = '✅ Tersalin!';
-            setTimeout(() => event.target.textContent = '📋 Salin API Key', 2000);
+        function copyApiKey(btn) {
+            navigator.clipboard.writeText(generatedApiKey).then(() => {
+                const originalText = btn.textContent;
+
+                btn.textContent = '✅ BERHASIL DISALIN!';
+                btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                btn.style.color = 'white';
+                btn.style.transform = 'scale(1.1)';
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = 'white';
+                    btn.style.color = 'var(--primary)';
+                    btn.style.transform = 'scale(1)';
+                }, 3000);
+            }).catch(err => {
+                alert('❌ Gagal menyalin: ' + err);
+            });
         }
+
     </script>
 </body>
 </html>
